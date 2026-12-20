@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f1e8">\n<link rel="manifest" href="./manifest.webmanifest">\n<link rel="apple-touch-icon" href="./pizza-192.png">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./pizza-192.png">
 <title>Pizzateig-Rechner</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#29251f;background:#f6f1e8}
@@ -89,7 +91,12 @@ $('countMinus').onclick=()=>step('count',-1,1,100);$('countPlus').onclick=()=>st
 $('sizeMinus').onclick=()=>step('size',-5,100,500);$('sizePlus').onclick=()=>step('size',5,100,500);
 $('copy').onclick=async()=>{
  let count=Number($('count').value),size=Number($('size').value),dough=count*size,flour=dough/1.659;
- let lines=`PIZZATEIG – ${count} Teiglinge à ${fmt(size)} g\nPizzamehl: ${fmt(flour)} g\nWasser: ${fmt(flour*.63)} ml\nFrische Hefe: ${fmt(flour*.001)} g\nSalz: ${fmt(flour*.028)} g\nGesamtteig: ${fmt(dough)} g`;
+ let lines=`PIZZATEIG – ${count} Teiglinge à ${fmt(size)} g
+Pizzamehl: ${fmt(flour)} g
+Wasser: ${fmt(flour*.63)} ml
+Frische Hefe: ${fmt(flour*.001)} g
+Salz: ${fmt(flour*.028)} g
+Gesamtteig: ${fmt(dough)} g`;
  try{await navigator.clipboard.writeText(lines);$('copy').textContent='✓ Zutaten kopiert'}catch(e){$('copy').textContent='Kopieren nicht verfügbar – bitte manuell übernehmen'}
  setTimeout(()=>$('copy').textContent='Zutaten kopieren',2200);
 };

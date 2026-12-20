@@ -1,4 +1,4 @@
-const CACHE = "pizzateig-rechner-v1";
+const CACHE = "pizzateig-rechner-v2";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./pizza-192.png", "./pizza-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
