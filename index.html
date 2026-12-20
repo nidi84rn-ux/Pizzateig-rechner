@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e8">\n<link rel="manifest" href="./manifest.webmanifest">\n<link rel="apple-touch-icon" href="./pizza-192.png">
+<title>Pizzateig-Rechner</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#29251f;background:#f6f1e8}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 14px 40px;max-width:560px;margin-inline:auto}
+header{text-align:center;margin:10px 0 22px}
+.logo{font-size:42px}h1{font-size:27px;margin:4px 0} .sub{color:#746d63;font-size:14px}
+.card{background:#fff;border:1px solid #e8e0d4;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #382b1710}
+.label{font-weight:700;margin:2px 0 9px}
+.counter{display:flex;align-items:center;gap:10px}
+.counter button{width:48px;height:48px;border:0;border-radius:13px;background:#eee7dc;font-size:25px;color:#302a22}
+input{width:100%;min-width:0;text-align:center;font-size:25px;font-weight:750;border:1px solid #e2d8ca;border-radius:13px;padding:9px;background:#fff;color:#29251f}
+.unit{font-size:12px;color:#81786d;margin-top:7px}
+.results{background:#f8f5ef;border-radius:15px;padding:15px;margin-top:20px}
+.item,.total{display:flex;justify-content:space-between;gap:10px;padding:9px 0;align-items:center}
+.item strong{font-variant-numeric:tabular-nums}
+.total{border-top:1px solid #ded5c8;margin-top:5px;padding-top:14px;font-weight:800;font-size:18px}
+.total strong{font-size:25px;color:#39754c}
+.copy{width:100%;border:0;border-radius:13px;padding:14px;margin-top:15px;background:#39754c;color:white;font-weight:700;font-size:15px}
+.hint{font-size:12px;line-height:1.5;color:#7b7368;margin:12px 2px 0}
+h2{font-size:19px;margin:0 0 6px}.refintro{font-size:13px;color:#756d62;margin:0 0 12px}
+.refgrid{display:grid;grid-template-columns:1fr auto;gap:0 14px}
+.refgrid div{padding:8px 0;border-bottom:1px solid #eee8df}.refgrid div:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+footer{text-align:center;color:#92897d;font-size:11px;margin-top:18px}
+</style>
+</head>
+<body>
+<header><div class="logo">🍕</div><h1>Pizzateig-Rechner</h1><div class="sub">Dein Rezept für die perfekte Teigmenge</div></header>
+
+<section class="card">
+  <div class="label">Anzahl Teiglinge</div>
+  <div class="counter"><button id="countMinus" aria-label="Anzahl verringern">−</button><input id="count" type="number" min="1" max="100" step="1" value="10" inputmode="numeric"><button id="countPlus" aria-label="Anzahl erhöhen">+</button></div>
+  <div class="unit">Wie viele Pizzen möchtest du vorbereiten?</div>
+
+  <div class="label" style="margin-top:22px">Gewicht pro Teigling</div>
+  <div class="counter"><button id="sizeMinus" aria-label="Teigling kleiner">−</button><input id="size" type="number" min="100" max="500" step="5" value="250" inputmode="decimal"><button id="sizePlus" aria-label="Teigling grösser">+</button></div>
+  <div class="unit">Zum Beispiel 250 g für eine Pizza von etwa 30–32 cm.</div>
+
+  <div class="results" aria-live="polite">
+    <div class="item"><span>🌾 Pizzamehl</span><strong id="flour">1’507 g</strong></div>
+    <div class="item"><span>💧 Wasser (63 %)</span><strong id="water">949 ml</strong></div>
+    <div class="item"><span>🧫 Frische Hefe (0,1 %)</span><strong id="yeast">1,5 g</strong></div>
+    <div class="item"><span>🧂 Salz (2,8 %)</span><strong id="salt">42,2 g</strong></div>
+    <div class="total"><span>Gesamtteig</span><strong id="total">2’500 g</strong></div>
+  </div>
+  <button class="copy" id="copy">Zutaten kopieren</button>
+  <p class="hint">Die Zutaten werden so berechnet, dass die gewünschte Anzahl Teiglinge mit dem eingestellten Gewicht entsteht. Grundlage: 63 % Wasser, 0,1 % frische Hefe und 2,8 % Salz bezogen auf die Mehlmenge.</p>
+</section>
+
+<section class="card">
+  <h2>📋 Referenzrezept – 1 kg Mehl</h2>
+  <p class="refintro">Das Grundrezept unabhängig von deiner Berechnung oben.</p>
+  <div class="refgrid">
+    <div>Pizzamehl</div><div>1’000 g</div>
+    <div>Kaltes Wasser</div><div>630 ml</div>
+    <div>Frische Hefe</div><div>1 g</div>
+    <div>Salz</div><div>28 g</div>
+    <div><strong>Gesamtteig</strong></div><div><strong>1’659 g</strong></div>
+  </div>
+  <p class="hint">Orientierung zur Teigführung: mischen und 20 Minuten ruhen lassen; 3-mal im Abstand von 20 Minuten dehnen und falten; abgedeckt 24–48 Stunden bei 4–5 °C reifen lassen. Anschliessend portionieren und vor dem Backen 6–8 Stunden bei Raumtemperatur gehen lassen.</p>
+</section>
+<footer>Gutes Gelingen und buona pizza! 🇮🇹</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('de-CH',{maximumFractionDigits:1}).format(n);
+function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
+function update(){
+ let count=clamp(Math.round(Number($('count').value)||1),1,100);
+ let size=clamp(Number($('size').value)||250,100,500);
+ $('count').value=count;$('size').value=size;
+ let dough=count*size;
+ // Total dough = flour * (1 + 0.63 + 0.001 + 0.028)
+ let flour=dough/1.659,water=flour*.63,yeast=flour*.001,salt=flour*.028;
+ $('flour').textContent=fmt(flour)+' g';
+ $('water').textContent=fmt(water)+' ml';
+ $('yeast').textContent=fmt(yeast)+' g';
+ $('salt').textContent=fmt(salt)+' g';
+ $('total').textContent=fmt(dough)+' g';
+}
+function step(id,delta,min,max){$(id).value=clamp((Number($(id).value)||0)+delta,min,max);update()}
+$('count').addEventListener('input',update);$('size').addEventListener('input',update);
+$('countMinus').onclick=()=>step('count',-1,1,100);$('countPlus').onclick=()=>step('count',1,1,100);
+$('sizeMinus').onclick=()=>step('size',-5,100,500);$('sizePlus').onclick=()=>step('size',5,100,500);
+$('copy').onclick=async()=>{
+ let count=Number($('count').value),size=Number($('size').value),dough=count*size,flour=dough/1.659;
+ let lines=`PIZZATEIG – ${count} Teiglinge à ${fmt(size)} g\nPizzamehl: ${fmt(flour)} g\nWasser: ${fmt(flour*.63)} ml\nFrische Hefe: ${fmt(flour*.001)} g\nSalz: ${fmt(flour*.028)} g\nGesamtteig: ${fmt(dough)} g`;
+ try{await navigator.clipboard.writeText(lines);$('copy').textContent='✓ Zutaten kopiert'}catch(e){$('copy').textContent='Kopieren nicht verfügbar – bitte manuell übernehmen'}
+ setTimeout(()=>$('copy').textContent='Zutaten kopieren',2200);
+};
+update();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
